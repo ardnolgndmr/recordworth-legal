@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record Worth: Privacy Policy</title>
+<style>
+body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1c1b19;background:#fff}
+h1{font-size:30px;line-height:1.2}h2{font-size:20px;margin-top:32px}a{color:#0b57b8}
+.date,nav{color:#5c5a55}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid #ddd}
+.scroll{overflow-x:auto}
+@media(prefers-color-scheme:dark){body{background:#161513;color:#efece6}a{color:#8ab8ff}.date,nav{color:#aaa69d}th,td{border-color:#3a3833}}
+</style>
+</head>
+<body>
+<nav><a href="privacy-tr.html" lang="tr" hreflang="tr">Türkçe</a></nav>
+<h1>Record Worth: Privacy Policy</h1>
+<p class="date">Last updated: December 28, 2026</p>
+<p>Record Worth ("the app") is an iPhone app that identifies vinyl records and keeps track of your collection. This policy explains what information the app handles, where it goes and what you can do about it. The developer named on the app's App Store page ("we") is responsible for it.</p>
+
+<h2>In short</h2>
+<ul>
+<li>There is no account. We never ask for your name or email address.</li>
+<li>Your collection, photos and values stay on your iPhone and, if iCloud backup is on, in your own iCloud. We cannot see them.</li>
+<li>When you scan a record, the photo is sent to Google to recognise it.</li>
+<li>The app has no ads, does not track you across other apps or websites, and we do not sell your data.</li>
+</ul>
+
+<h2>What stays with you</h2>
+<p>Your records, wishlist, notes, cover photos, prices and value history are stored on your iPhone. If iCloud backup is available and on, Apple also keeps a copy in the private part of your iCloud account, which we cannot open. A CSV export goes only where you choose to send it.</p>
+
+<h2>What is sent, and why</h2>
+<div class="scroll"><table>
+<tr><th>When</th><th>What is sent</th><th>To</th></tr>
+<tr><td>You scan a cover or a label</td><td>The photo, made smaller and without its location or other camera details</td><td>Google (Gemini, through Firebase)</td></tr>
+<tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Supabase, which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
+<tr><td>You check a price</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition), your currency and a random install ID</td><td>Our server at Supabase, which passes the record's details, condition and currency, but not the ID, to Google (Gemini with Google Search)</td></tr>
+<tr><td>A record has no photo of its own</td><td>The artist and title, to find an album cover</td><td>MusicBrainz and the Cover Art Archive (Internet Archive)</td></tr>
+<tr><td>You buy or restore Pro</td><td>An anonymous ID, your purchases in this app and basic device details</td><td>Apple and RevenueCat. We never receive your card details.</td></tr>
+<tr><td>You use the app, or it crashes</td><td>Usage events and crash reports, described below</td><td>Google (Firebase)</td></tr>
+<tr><td>The app starts or calls our services</td><td>A Firebase installation ID to fetch settings, and a check from Apple and Google that the request comes from the real app</td><td>Google (Firebase)</td></tr>
+</table></div>
+<p>As with any internet connection, these services also see your IP address when your iPhone contacts them.</p>
+<p>Please photograph only the record. Avoid people, documents and other personal things in the picture.</p>
+
+<h2>Artificial intelligence</h2>
+<p>Record recognition and price checks use Google's Gemini. We use Google's paid service, under whose terms Google does not use your photos or the questions we send to improve its products. Google keeps them for a limited time to detect misuse, and keeps price-check requests for 30 days. Answers can be wrong: a price check is an estimate, not an appraisal. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
+
+<h2>Usage and crash reports</h2>
+<p>To see which parts of the app work, we receive events such as "scan started", "scan failed", "record added" and "purchase completed", with details such as the scan type or the plan. They never include a title, an artist, a price, a barcode, a photo or anything you type. Google also records your device model, iOS version, app version, language and approximate region. Crash reports contain technical details of what went wrong.</p>
+<p>You can turn both off at any time in <strong>Settings › Share usage and crashes</strong>. The app then still contacts Firebase for its settings and to check that requests are genuine.</p>
+
+<h2>The random install ID</h2>
+<p>To apply the monthly limit on price checks, the app creates a random ID and keeps it in your iPhone's Keychain. Our server stores only a scrambled form of it (a hash) with a count per day. It does not store which records you checked or the answers. The ID says nothing about who you are. iOS may keep it after you delete the app.</p>
+
+<h2>How long data is kept</h2>
+<ul>
+<li><strong>On your iPhone:</strong> until you delete it. A deleted record is removed for good the next time the app opens after 30 days.</li>
+<li><strong>Record searches:</strong> our server may hold a search and its results in memory for about 10 minutes.</li>
+<li><strong>Price-check counts:</strong> counts from past months are no longer used for the limit.</li>
+<li><strong>Usage data:</strong> Google Analytics keeps it for up to 14 months. Totals that point to no device may be kept longer.</li>
+<li><strong>Crash reports:</strong> 90 days, after which Google starts deleting them.</li>
+<li><strong>Purchases:</strong> as long as needed to provide Pro and meet legal duties.</li>
+</ul>
+
+<h2>Why we are allowed to use this data</h2>
+<p>Where the law asks for a legal basis (for example the GDPR in Europe or the KVKK in Türkiye): we handle scans, price checks and purchases to provide the service you ask for; we handle usage events, crash reports and misuse checks because we have a legitimate interest in a working app, or with your consent where the law requires it.</p>
+
+<h2>Other companies and countries</h2>
+<p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
+<p>If you open a link from the app, such as a price source or a Discogs page, that website's policy applies.</p>
+
+<h2>Your choices and rights</h2>
+<ul>
+<li>Delete any record in the app, or delete the app to remove what it stores on your iPhone.</li>
+<li>Remove the iCloud copy in iPhone Settings, under your name › iCloud › storage.</li>
+<li>Turn off usage and crash reports in the app's Settings.</li>
+<li>Switch off camera access in iPhone Settings and add records by hand.</li>
+</ul>
+<p>Depending on where you live, you may have the right to see, correct, delete or receive your data, to object to its use, and to complain to your data protection authority. Because we hold no name or email address, we often cannot tell which data is yours, but we will help as far as we can.</p>
+
+<h2>Children</h2>
+<p>The app is not meant for people under 18, and we do not knowingly collect their data.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will update this page and its date.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: open an issue at <a href="https://github.com/ardnolgndmr/recordworth-legal/issues">https://github.com/ardnolgndmr/recordworth-legal/issues</a>. Issues are public, so please do not include personal information.</p>
+</body>
+</html>
