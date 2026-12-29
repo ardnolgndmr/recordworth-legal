@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <body>
 <nav><a href="privacy.html" lang="en" hreflang="en">English</a></nav>
 <h1>Record Worth: Gizlilik Politikası</h1>
-<p class="date">Son güncelleme: 28 Aralık 2026</p>
+<p class="date">Son güncelleme: 29 Aralık 2026</p>
 <p>Record Worth ("uygulama"), plakları tanıyan ve koleksiyonunu takip etmeni sağlayan bir iPhone uygulamasıdır. Bu politika uygulamanın hangi bilgileri kullandığını, bunların nereye gittiğini ve neler yapabileceğini açıklar. Sorumlu taraf, uygulamanın App Store sayfasında adı yazan geliştiricidir ("biz").</p>
 
 <h2>Kısaca</h2>
@@ -34,8 +34,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <div class="scroll"><table>
 <tr><th>Ne zaman</th><th>Ne gönderilir</th><th>Kime</th></tr>
 <tr><td>Kapak veya etiket taradığında</td><td>Fotoğraf; küçültülmüş, konum ve diğer kamera bilgileri çıkarılmış olarak</td><td>Google (Firebase üzerinden Gemini)</td></tr>
-<tr><td>Barkod taradığında veya uygulama bir baskıyı aradığında</td><td>Barkod ya da sanatçı, albüm adı ve katalog numarası</td><td>Supabase'deki sunucumuz; o da Discogs'ta arar. Discogs'a IP adresini göndermeyiz.</td></tr>
-<tr><td>Fiyat baktığında</td><td>Plağın bilgileri (sanatçı, albüm, yıl, ülke, plak şirketi, katalog numarası, format, durum), para birimin ve rastgele bir kurulum kimliği</td><td>Supabase'deki sunucumuz; plağın bilgilerini, durumunu ve para birimini Google'a (Google Arama destekli Gemini) iletir, kimliği iletmez</td></tr>
+<tr><td>Barkod taradığında veya uygulama bir baskıyı aradığında</td><td>Barkod ya da sanatçı, albüm adı ve katalog numarası</td><td>Google'daki (Firebase) sunucumuz; o da Discogs'ta arar. Discogs'a IP adresini göndermeyiz.</td></tr>
+<tr><td>Fiyat baktığında</td><td>Plağın bilgileri (sanatçı, albüm, yıl, ülke, plak şirketi, katalog numarası, format, durum) ve para birimin</td><td>Google (Firebase üzerinden, Google Arama destekli Gemini)</td></tr>
 <tr><td>Bir plağın kendi fotoğrafı yoksa</td><td>Albüm kapağını bulmak için sanatçı ve albüm adı</td><td>MusicBrainz ve Cover Art Archive (Internet Archive)</td></tr>
 <tr><td>Pro satın aldığında veya geri yüklediğinde</td><td>Anonim bir kimlik, bu uygulamadaki satın almaların ve temel cihaz bilgileri</td><td>Apple ve RevenueCat. Kart bilgilerin bize hiç gelmez.</td></tr>
 <tr><td>Uygulamayı kullandığında veya uygulama çöktüğünde</td><td>Aşağıda anlatılan kullanım olayları ve çökme raporları</td><td>Google (Firebase)</td></tr>
@@ -51,14 +51,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Uygulamanın nerelerinin çalıştığını görmek için açtığın ekranlar ve uygulamada yaptıkların hakkında olaylar alırız: "tarama başladı", "tarama başarısız oldu", "plak eklendi", "fiyata bakıldı" ve "satın alma tamamlandı" gibi. Yanlarında tarama türü veya plan gibi ayrıntılar bulunur. Koleksiyonunda arama yaptığında yalnızca arama yaptığını ve bir şey bulunup bulunmadığını öğreniriz. Albüm adı, sanatçı, fiyat, barkod, fotoğraf veya yazdığın herhangi bir şey hiçbir zaman yer almaz. Google ayrıca cihaz modelini, iOS sürümünü, uygulama sürümünü, dili ve yaklaşık bölgeni kaydeder. Çökme raporları sorunun teknik ayrıntılarını içerir.</p>
 <p>İkisini de istediğin zaman uygulamada <strong>Settings › Share usage and crashes</strong> anahtarından kapatabilirsin. Uygulama bundan sonra da ayarlarını almak ve isteklerin gerçek olduğunu doğrulamak için Firebase'e bağlanır.</p>
 
-<h2>Rastgele kurulum kimliği</h2>
-<p>Aylık fiyat bakma sınırını uygulamak için uygulama rastgele bir kimlik oluşturur ve iPhone'unun Anahtar Zinciri'nde saklar. Sunucumuz bunun yalnızca karıştırılmış hâlini (hash) ve günlük sayısını tutar. Hangi plaklara baktığını veya cevapları saklamaz. Bu kimlik kim olduğunu göstermez. Uygulamayı silsen de iOS onu saklayabilir.</p>
-
 <h2>Veriler ne kadar saklanır</h2>
 <ul>
 <li><strong>iPhone'unda:</strong> sen silene kadar. Sildiğin bir plak, 30 gün geçtikten sonra uygulama ilk açıldığında kalıcı olarak kaldırılır.</li>
 <li><strong>Plak aramaları:</strong> sunucumuz bir aramayı ve sonuçlarını yaklaşık 10 dakika bellekte tutabilir.</li>
-<li><strong>Fiyat bakma sayıları:</strong> geçmiş ayların sayıları artık sınır için kullanılmaz.</li>
+<li><strong>Fiyat bakma sayısı:</strong> bu ay kaç kez baktığın iPhone'unda kalır. Cevaplar bize gelmez.</li>
 <li><strong>Kullanım verileri:</strong> Google Analytics en fazla 14 ay saklar. Hiçbir cihazı göstermeyen toplamlar daha uzun saklanabilir.</li>
 <li><strong>Çökme raporları:</strong> 90 gün; sonra Google silmeye başlar.</li>
 <li><strong>Satın almalar:</strong> Pro'yu sunmak ve yasal yükümlülükler için gerektiği sürece.</li>
@@ -68,7 +65,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Yasanın bir hukuki dayanak istediği yerlerde (örneğin Avrupa'da GDPR, Türkiye'de KVKK): taramaları, fiyat bakmayı ve satın almaları istediğin hizmeti sunmak için işleriz. Kullanım olaylarını, çökme raporlarını ve kötüye kullanım kontrollerini, çalışan bir uygulama sunmaktaki meşru menfaatimiz için, yasanın gerektirdiği yerlerde ise açık rızanla işleriz.</p>
 
 <h2>Diğer şirketler ve ülkeler</h2>
-<p>Verileri yalnızca yukarıda adı geçen şirketlerle ve yalnızca yukarıdaki amaçlarla ya da yasa gerektirdiğinde paylaşırız. Bu şirketler verileri ABD'de ve başka ülkelerde işleyebilir. Kendi politikaları: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
+<p>Verileri yalnızca yukarıda adı geçen şirketlerle ve yalnızca yukarıdaki amaçlarla ya da yasa gerektirdiğinde paylaşırız. Bu şirketler verileri ABD'de ve başka ülkelerde işleyebilir. Kendi politikaları: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
 <p>Uygulamadan bir fiyat kaynağı veya Discogs sayfası gibi bir bağlantı açarsan o sitenin politikası geçerlidir.</p>
 
 <h2>Seçeneklerin ve hakların</h2>

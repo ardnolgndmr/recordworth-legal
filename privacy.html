@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <body>
 <nav><a href="privacy-tr.html" lang="tr" hreflang="tr">Türkçe</a></nav>
 <h1>Record Worth: Privacy Policy</h1>
-<p class="date">Last updated: December 28, 2026</p>
+<p class="date">Last updated: December 29, 2026</p>
 <p>Record Worth ("the app") is an iPhone app that identifies vinyl records and keeps track of your collection. This policy explains what information the app handles, where it goes and what you can do about it. The developer named on the app's App Store page ("we") is responsible for it.</p>
 
 <h2>In short</h2>
@@ -34,8 +34,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <div class="scroll"><table>
 <tr><th>When</th><th>What is sent</th><th>To</th></tr>
 <tr><td>You scan a cover or a label</td><td>The photo, made smaller and without its location or other camera details</td><td>Google (Gemini, through Firebase)</td></tr>
-<tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Supabase, which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
-<tr><td>You check a price</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition), your currency and a random install ID</td><td>Our server at Supabase, which passes the record's details, condition and currency, but not the ID, to Google (Gemini with Google Search)</td></tr>
+<tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Google (Firebase), which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
+<tr><td>You check a price</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition) and your currency</td><td>Google (Gemini with Google Search, through Firebase)</td></tr>
 <tr><td>A record has no photo of its own</td><td>The artist and title, to find an album cover</td><td>MusicBrainz and the Cover Art Archive (Internet Archive)</td></tr>
 <tr><td>You buy or restore Pro</td><td>An anonymous ID, your purchases in this app and basic device details</td><td>Apple and RevenueCat. We never receive your card details.</td></tr>
 <tr><td>You use the app, or it crashes</td><td>Usage events and crash reports, described below</td><td>Google (Firebase)</td></tr>
@@ -51,14 +51,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>To see which parts of the app work, we receive events about the screens you open and the things you do in the app, such as "scan started", "scan failed", "record added", "price checked" and "purchase completed", with details such as the scan type or the plan. When you search your collection, we learn only that you searched and whether something was found. They never include a title, an artist, a price, a barcode, a photo or anything you type. Google also records your device model, iOS version, app version, language and approximate region. Crash reports contain technical details of what went wrong.</p>
 <p>You can turn both off at any time in <strong>Settings › Share usage and crashes</strong>. The app then still contacts Firebase for its settings and to check that requests are genuine.</p>
 
-<h2>The random install ID</h2>
-<p>To apply the monthly limit on price checks, the app creates a random ID and keeps it in your iPhone's Keychain. Our server stores only a scrambled form of it (a hash) with a count per day. It does not store which records you checked or the answers. The ID says nothing about who you are. iOS may keep it after you delete the app.</p>
-
 <h2>How long data is kept</h2>
 <ul>
 <li><strong>On your iPhone:</strong> until you delete it. A deleted record is removed for good the next time the app opens after 30 days.</li>
 <li><strong>Record searches:</strong> our server may hold a search and its results in memory for about 10 minutes.</li>
-<li><strong>Price-check counts:</strong> counts from past months are no longer used for the limit.</li>
+<li><strong>Price-check count:</strong> the number of checks you made this month stays on your iPhone. We do not receive the answers.</li>
 <li><strong>Usage data:</strong> Google Analytics keeps it for up to 14 months. Totals that point to no device may be kept longer.</li>
 <li><strong>Crash reports:</strong> 90 days, after which Google starts deleting them.</li>
 <li><strong>Purchases:</strong> as long as needed to provide Pro and meet legal duties.</li>
@@ -68,7 +65,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Where the law asks for a legal basis (for example the GDPR in Europe or the KVKK in Türkiye): we handle scans, price checks and purchases to provide the service you ask for; we handle usage events, crash reports and misuse checks because we have a legitimate interest in a working app, or with your consent where the law requires it.</p>
 
 <h2>Other companies and countries</h2>
-<p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
+<p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
 <p>If you open a link from the app, such as a price source or a Discogs page, that website's policy applies.</p>
 
 <h2>Your choices and rights</h2>
