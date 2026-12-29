@@ -23,7 +23,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>There is no account. We never ask for your name or email address.</li>
 <li>Your collection, photos and values stay on your iPhone and, if iCloud backup is on, in your own iCloud. We cannot see them.</li>
-<li>When you scan a record, the photo is sent to Google to recognise it.</li>
+<li>When you scan a record, the photo is sent to Google to recognise it. At present Google may also use it to improve its products (see below).</li>
+<li>We count which records are looked up, without knowing who looked them up.</li>
 <li>The app has no ads, does not track you across other apps or websites, and we do not sell your data.</li>
 </ul>
 
@@ -34,8 +35,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <div class="scroll"><table>
 <tr><th>When</th><th>What is sent</th><th>To</th></tr>
 <tr><td>You scan a cover or a label</td><td>The photo, made smaller and without its location or other camera details</td><td>Google (Gemini, through Firebase)</td></tr>
-<tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Google (Firebase), which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
-<tr><td>You check a price</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition) and your currency</td><td>Google (Gemini with Google Search, through Firebase)</td></tr>
+<tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Supabase, which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
+<tr><td>You check a price, if price checks are available in your version</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition) and your currency</td><td>Google (Gemini with Google Search, through Firebase)</td></tr>
 <tr><td>A record has no photo of its own</td><td>The artist and title, to find an album cover</td><td>MusicBrainz and the Cover Art Archive (Internet Archive)</td></tr>
 <tr><td>You buy or restore Pro</td><td>An anonymous ID, your purchases in this app and basic device details</td><td>Apple and RevenueCat. We never receive your card details.</td></tr>
 <tr><td>You use the app, or it crashes</td><td>Usage events and crash reports, described below</td><td>Google (Firebase)</td></tr>
@@ -45,7 +46,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Please photograph only the record. Avoid people, documents and other personal things in the picture.</p>
 
 <h2>Artificial intelligence</h2>
-<p>Record recognition and price checks use Google's Gemini. We use Google's paid service, under whose terms Google does not use your photos or the questions we send to improve its products. Google keeps them for a limited time to detect misuse, and keeps price-check requests for 30 days. Answers can be wrong: a price check is an estimate, not an appraisal. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
+<p>Record recognition and price checks use Google's Gemini. While the app is being tested we use Google's free service. Under its terms Google may use the photos and questions we send, and the answers, to provide and improve its products, and people may read them after Google has separated them from your account and API details. So please do not scan anything private. If you do not want this, add your records by hand or by barcode: neither is sent to Gemini. Answers can be wrong: a price check is an estimate, not an appraisal. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
+
+<h2>What people look up</h2>
+<p>Our server at Supabase keeps a daily count of the searches made to find a pressing: the barcode, or the artist, title and catalogue number, how many times it was searched that day and whether anything was found. We use it to answer faster and to see which records we fail to find. We do not store who searched, a device or IP address, the time of day or a photo with it, so we cannot link a search to you. Supabase, which runs the server, may keep short technical logs of requests, which can include an IP address.</p>
 
 <h2>Usage and crash reports</h2>
 <p>To see which parts of the app work, we receive events about the screens you open and the things you do in the app, such as "scan started", "scan failed", "record added", "price checked" and "purchase completed", with details such as the scan type or the plan. When you search your collection, we learn only that you searched and whether something was found. They never include a title, an artist, a price, a barcode, a photo or anything you type. Google also records your device model, iOS version, app version, language and approximate region. Crash reports contain technical details of what went wrong.</p>
@@ -54,7 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <h2>How long data is kept</h2>
 <ul>
 <li><strong>On your iPhone:</strong> until you delete it. A deleted record is removed for good the next time the app opens after 30 days.</li>
-<li><strong>Record searches:</strong> our server may hold a search and its results in memory for about 10 minutes.</li>
+<li><strong>Record searches:</strong> the results from Discogs are reused for 6 hours and the daily counts are kept for 180 days. Both are then deleted the next time anyone searches.</li>
 <li><strong>Price-check count:</strong> the number of checks you made this month stays on your iPhone. We do not receive the answers.</li>
 <li><strong>Usage data:</strong> Google Analytics keeps it for up to 14 months. Totals that point to no device may be kept longer.</li>
 <li><strong>Crash reports:</strong> 90 days, after which Google starts deleting them.</li>
@@ -65,7 +69,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Where the law asks for a legal basis (for example the GDPR in Europe or the KVKK in Türkiye): we handle scans, price checks and purchases to provide the service you ask for; we handle usage events, crash reports and misuse checks because we have a legitimate interest in a working app, or with your consent where the law requires it.</p>
 
 <h2>Other companies and countries</h2>
-<p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
+<p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
 <p>If you open a link from the app, such as a price source or a Discogs page, that website's policy applies.</p>
 
 <h2>Your choices and rights</h2>
