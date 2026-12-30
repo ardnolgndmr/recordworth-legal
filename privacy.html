@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>There is no account. We never ask for your name or email address.</li>
 <li>Your collection, photos and values stay on your iPhone and, if iCloud backup is on, in your own iCloud. We cannot see them.</li>
-<li>When you scan a record, the photo is sent to Google to recognise it. At present Google may also use it to improve its products (see below).</li>
+<li>When you photograph a record to identify it, the photo is sent to Google, only after you say yes. At present Google may also use it to improve its products (see below).</li>
 <li>We count which records are looked up, without knowing who looked them up.</li>
 <li>The app has no ads, does not track you across other apps or websites, and we do not sell your data.</li>
 </ul>
@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <h2>What is sent, and why</h2>
 <div class="scroll"><table>
 <tr><th>When</th><th>What is sent</th><th>To</th></tr>
-<tr><td>You scan a cover or a label</td><td>The photo, made smaller and without its location or other camera details</td><td>Google (Gemini, through Firebase)</td></tr>
+<tr><td>You scan a cover or a label and have allowed photos to be sent</td><td>The photo, made smaller and without its location or other camera details</td><td>Google (Gemini, through Firebase)</td></tr>
 <tr><td>You scan a barcode, or the app looks up a pressing</td><td>The barcode, or the artist, title and catalogue number</td><td>Our server at Supabase, which searches Discogs. Discogs does not receive your IP address from us.</td></tr>
 <tr><td>You check a price, if price checks are available in your version</td><td>The record's details (artist, title, year, country, label, catalogue number, format, condition) and your currency</td><td>Google (Gemini with Google Search, through Firebase)</td></tr>
 <tr><td>You open a record's page, to show what it is on sale for, if your version has it</td><td>The record's artist, title, catalogue number, year and format</td><td>Our server at Supabase, which searches eBay listings through SerpApi. SerpApi does not receive your IP address from us.</td></tr>
@@ -44,10 +44,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <tr><td>The app starts or calls our services</td><td>A Firebase installation ID to fetch settings, and a check from Apple and Google that the request comes from the real app</td><td>Google (Firebase)</td></tr>
 </table></div>
 <p>As with any internet connection, these services also see your IP address when your iPhone contacts them.</p>
+<p>The app asks before the first photo is sent, and sends none until you agree. You can change your answer at any time in <strong>Settings › Send scan photos to Google</strong>. The app compares your photo with the album cover it finds on your iPhone; that comparison is not sent anywhere.</p>
 <p>Please photograph only the record. Avoid people, documents and other personal things in the picture.</p>
 
 <h2>Artificial intelligence</h2>
-<p>Record recognition and price checks use Google's Gemini. While the app is being tested we use Google's free service. Under its terms Google may use the photos and questions we send, and the answers, to provide and improve its products, and people may read them after Google has separated them from your account and API details. So please do not scan anything private. If you do not want this, add your records by hand or by barcode: neither is sent to Gemini. Answers can be wrong: a price check is an estimate, not an appraisal. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
+<p>Record recognition and price checks use Google's Gemini. While the app is being tested we use Google's free service. Under its terms Google may use the photos and questions we send, and the answers, to provide and improve its products, and people may read them after Google has separated them from your account and API details. So please do not scan anything private. If you do not want this, choose "Don't send" and add your records by hand or by barcode: neither is sent to Gemini. Answers can be wrong: a price check is an estimate, not an appraisal. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
 
 <h2>What people look up</h2>
 <p>Our server at Supabase keeps a daily count of the searches made to find a pressing: the barcode, or the artist, title and catalogue number, how many times it was searched that day and whether anything was found. We use it to answer faster and to see which records we fail to find. We do not store who searched, a device or IP address, the time of day or a photo with it, so we cannot link a search to you. Supabase, which runs the server, may keep short technical logs of requests, which can include an IP address.</p>
@@ -60,7 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li><strong>On your iPhone:</strong> until you delete it. A deleted record is removed for good the next time the app opens after 30 days.</li>
 <li><strong>Record searches:</strong> the results from Discogs are reused for 6 hours and the daily counts are kept for 180 days. Both are then deleted the next time anyone searches.</li>
-<li><strong>Prices of records on sale:</strong> our server may reuse an answer for up to an hour. We do not save these lookups or count them by record.</li>
+<li><strong>Prices of records on sale:</strong> our server may reuse an answer for up to an hour, and your iPhone for up to 24 hours. We do not save these lookups or count them by record.</li>
 <li><strong>Price-check count:</strong> the number of checks you made this month stays on your iPhone. We do not receive the answers.</li>
 <li><strong>Usage data:</strong> Google Analytics keeps it for up to 14 months. Totals that point to no device may be kept longer.</li>
 <li><strong>Crash reports:</strong> 90 days, after which Google starts deleting them.</li>
@@ -68,7 +69,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 </ul>
 
 <h2>Why we are allowed to use this data</h2>
-<p>Where the law asks for a legal basis (for example the GDPR in Europe or the KVKK in Türkiye): we handle scans, price checks and purchases to provide the service you ask for; we handle usage events, crash reports and misuse checks because we have a legitimate interest in a working app, or with your consent where the law requires it.</p>
+<p>Where the law asks for a legal basis (for example the GDPR in Europe or the KVKK in Türkiye): we send photos with your consent; we handle searches, price checks and purchases to provide the service you ask for; we handle usage events, crash reports and misuse checks because we have a legitimate interest in a working app, or with your consent where the law requires it.</p>
 
 <h2>Other companies and countries</h2>
 <p>We share data only with the companies named above, only for the purposes above, or when the law requires it. They may process it in the United States and other countries. Their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://serpapi.com/legal">SerpApi</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
@@ -78,7 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>Delete any record in the app, or delete the app to remove what it stores on your iPhone.</li>
 <li>Remove the iCloud copy in iPhone Settings, under your name › iCloud › storage.</li>
-<li>Turn off usage and crash reports in the app's Settings.</li>
+<li>Turn off sending photos, and usage and crash reports, in the app's Settings.</li>
 <li>Switch off camera access in iPhone Settings and add records by hand.</li>
 </ul>
 <p>Depending on where you live, you may have the right to see, correct, delete or receive your data, to object to its use, and to complain to your data protection authority. Because we hold no name or email address, we often cannot tell which data is yours, but we will help as far as we can.</p>
@@ -90,6 +91,6 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>If this policy changes, we will update this page and its date.</p>
 
 <h2>Contact</h2>
-<p>Questions or requests: open an issue at <a href="https://github.com/ardnolgndmr/recordworth-legal/issues">https://github.com/ardnolgndmr/recordworth-legal/issues</a>. Issues are public, so please do not include personal information.</p>
+<p>Questions, requests or help with the app: <a href="mailto:recordworthapp@gmail.com">recordworthapp@gmail.com</a>. We use your address and message only to answer you.</p>
 </body>
 </html>
