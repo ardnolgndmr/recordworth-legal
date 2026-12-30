@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>Hesap yok. Adını veya e-posta adresini hiç istemeyiz.</li>
 <li>Koleksiyonun, fotoğrafların ve değerlerin iPhone'unda, iCloud yedekleme açıksa kendi iCloud'unda durur. Biz göremeyiz.</li>
-<li>Bir plağı taradığında fotoğraf, tanınması için Google'a gönderilir. Şu an Google bu fotoğrafı ürünlerini geliştirmek için de kullanabilir (aşağıya bak).</li>
+<li>Tanınması için bir plağın fotoğrafını çektiğinde fotoğraf, yalnızca sen izin verdikten sonra Google'a gönderilir. Şu an Google bu fotoğrafı ürünlerini geliştirmek için de kullanabilir (aşağıya bak).</li>
 <li>Hangi plakların arandığını sayarız, ama kimin aradığını bilmeyiz.</li>
 <li>Uygulamada reklam yok, seni başka uygulamalarda veya sitelerde izlemez, verilerini satmayız.</li>
 </ul>
@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <h2>Ne, neden gönderilir</h2>
 <div class="scroll"><table>
 <tr><th>Ne zaman</th><th>Ne gönderilir</th><th>Kime</th></tr>
-<tr><td>Kapak veya etiket taradığında</td><td>Fotoğraf; küçültülmüş, konum ve diğer kamera bilgileri çıkarılmış olarak</td><td>Google (Firebase üzerinden Gemini)</td></tr>
+<tr><td>Fotoğraf gönderilmesine izin verdiysen, kapak veya etiket taradığında</td><td>Fotoğraf; küçültülmüş, konum ve diğer kamera bilgileri çıkarılmış olarak</td><td>Google (Firebase üzerinden Gemini)</td></tr>
 <tr><td>Barkod taradığında veya uygulama bir baskıyı aradığında</td><td>Barkod ya da sanatçı, albüm adı ve katalog numarası</td><td>Supabase'deki sunucumuz; o da Discogs'ta arar. Discogs'a IP adresini göndermeyiz.</td></tr>
 <tr><td>Fiyat baktığında (kullandığın sürümde fiyat bakma varsa)</td><td>Plağın bilgileri (sanatçı, albüm, yıl, ülke, plak şirketi, katalog numarası, format, durum) ve para birimin</td><td>Google (Firebase üzerinden, Google Arama destekli Gemini)</td></tr>
 <tr><td>Bir plağın sayfasını açtığında, satıştaki fiyatları göstermek için (kullandığın sürümde varsa)</td><td>Plağın sanatçısı, albüm adı, katalog numarası, yılı ve formatı</td><td>Supabase'deki sunucumuz; o da SerpApi üzerinden eBay ilanlarında arar. SerpApi'ye IP adresini göndermeyiz.</td></tr>
@@ -44,10 +44,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <tr><td>Uygulama açıldığında veya servislerimize bağlandığında</td><td>Ayarları almak için bir Firebase kurulum kimliği ve isteğin gerçek uygulamadan geldiğini gösteren Apple ve Google doğrulaması</td><td>Google (Firebase)</td></tr>
 </table></div>
 <p>Her internet bağlantısında olduğu gibi, iPhone'un bu servislere bağlandığında IP adresini de görürler.</p>
+<p>Uygulama ilk fotoğrafı göndermeden önce sorar ve sen kabul etmeden hiçbir fotoğrafı göndermez. Cevabını istediğin zaman <strong>Settings › Send scan photos to Google</strong> anahtarından değiştirebilirsin. Uygulama, fotoğrafını bulduğu albüm kapağıyla iPhone'unda karşılaştırır; bu karşılaştırma hiçbir yere gönderilmez.</p>
 <p>Lütfen yalnızca plağı fotoğrafla. Karede insanlar, belgeler veya başka kişisel şeyler olmasın.</p>
 
 <h2>Yapay zekâ</h2>
-<p>Plak tanıma ve fiyat bakma, Google'ın Gemini hizmetini kullanır. Uygulama test aşamasındayken Google'ın ücretsiz hizmetini kullanıyoruz. Bu hizmetin şartlarına göre Google, gönderdiğimiz fotoğrafları, soruları ve cevapları ürünlerini sunmak ve geliştirmek için kullanabilir; hesap ve API bilgilerinden ayırdıktan sonra bunları insanlar da okuyabilir. Bu yüzden lütfen özel bir şeyi tarama. Bunu istemiyorsan plaklarını elle veya barkodla ekle; ikisi de Gemini'ye gönderilmez. Cevaplar yanlış olabilir: fiyat bakma bir tahmindir, ekspertiz değildir. Bkz. <a href="https://ai.google.dev/gemini-api/terms">Gemini API şartları</a>.</p>
+<p>Plak tanıma ve fiyat bakma, Google'ın Gemini hizmetini kullanır. Uygulama test aşamasındayken Google'ın ücretsiz hizmetini kullanıyoruz. Bu hizmetin şartlarına göre Google, gönderdiğimiz fotoğrafları, soruları ve cevapları ürünlerini sunmak ve geliştirmek için kullanabilir; hesap ve API bilgilerinden ayırdıktan sonra bunları insanlar da okuyabilir. Bu yüzden lütfen özel bir şeyi tarama. Bunu istemiyorsan "Don't send"i seç ve plaklarını elle veya barkodla ekle; ikisi de Gemini'ye gönderilmez. Cevaplar yanlış olabilir: fiyat bakma bir tahmindir, ekspertiz değildir. Bkz. <a href="https://ai.google.dev/gemini-api/terms">Gemini API şartları</a>.</p>
 
 <h2>Aranan plaklar</h2>
 <p>Supabase'deki sunucumuz, bir baskıyı bulmak için yapılan aramaların günlük sayısını tutar: barkod ya da sanatçı, albüm adı ve katalog numarası, o gün kaç kez arandığı ve bir şey bulunup bulunmadığı. Bunu daha hızlı cevap vermek ve hangi plakları bulamadığımızı görmek için kullanırız. Yanında kimin aradığını, cihaz veya IP adresini, saati ya da fotoğrafı saklamayız; bu yüzden bir aramayı seninle ilişkilendiremeyiz. Sunucuyu çalıştıran Supabase, isteklerin IP adresi içerebilen kısa süreli teknik kayıtlarını tutabilir.</p>
@@ -60,7 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li><strong>iPhone'unda:</strong> sen silene kadar. Sildiğin bir plak, 30 gün geçtikten sonra uygulama ilk açıldığında kalıcı olarak kaldırılır.</li>
 <li><strong>Plak aramaları:</strong> Discogs'tan gelen sonuçlar 6 saat yeniden kullanılır, günlük sayılar 180 gün saklanır. Süresi dolanlar, herhangi biri yeniden arama yaptığında silinir.</li>
-<li><strong>Satıştaki fiyatlar:</strong> sunucumuz bir cevabı en fazla bir saat yeniden kullanabilir. Bu aramaları kaydetmeyiz ve plak bazında saymayız.</li>
+<li><strong>Satıştaki fiyatlar:</strong> sunucumuz bir cevabı en fazla bir saat, iPhone'un ise en fazla 24 saat yeniden kullanabilir. Bu aramaları kaydetmeyiz ve plak bazında saymayız.</li>
 <li><strong>Fiyat bakma sayısı:</strong> bu ay kaç kez baktığın iPhone'unda kalır. Cevaplar bize gelmez.</li>
 <li><strong>Kullanım verileri:</strong> Google Analytics en fazla 14 ay saklar. Hiçbir cihazı göstermeyen toplamlar daha uzun saklanabilir.</li>
 <li><strong>Çökme raporları:</strong> 90 gün; sonra Google silmeye başlar.</li>
@@ -68,7 +69,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 </ul>
 
 <h2>Hukuki dayanak</h2>
-<p>Yasanın bir hukuki dayanak istediği yerlerde (örneğin Avrupa'da GDPR, Türkiye'de KVKK): taramaları, fiyat bakmayı ve satın almaları istediğin hizmeti sunmak için işleriz. Kullanım olaylarını, çökme raporlarını ve kötüye kullanım kontrollerini, çalışan bir uygulama sunmaktaki meşru menfaatimiz için, yasanın gerektirdiği yerlerde ise açık rızanla işleriz.</p>
+<p>Yasanın bir hukuki dayanak istediği yerlerde (örneğin Avrupa'da GDPR, Türkiye'de KVKK): fotoğrafları açık rızanla göndeririz; aramaları, fiyat bakmayı ve satın almaları istediğin hizmeti sunmak için işleriz. Kullanım olaylarını, çökme raporlarını ve kötüye kullanım kontrollerini, çalışan bir uygulama sunmaktaki meşru menfaatimiz için, yasanın gerektirdiği yerlerde ise açık rızanla işleriz.</p>
 
 <h2>Diğer şirketler ve ülkeler</h2>
 <p>Verileri yalnızca yukarıda adı geçen şirketlerle ve yalnızca yukarıdaki amaçlarla ya da yasa gerektirdiğinde paylaşırız. Bu şirketler verileri ABD'de ve başka ülkelerde işleyebilir. Kendi politikaları: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://serpapi.com/legal">SerpApi</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://metabrainz.org/privacy">MetaBrainz (MusicBrainz)</a>, <a href="https://archive.org/about/terms.php">Internet Archive</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>.</p>
@@ -78,7 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>İstediğin plağı uygulamada silebilir veya uygulamayı silerek iPhone'unda sakladıklarını kaldırabilirsin.</li>
 <li>iCloud'daki kopyayı iPhone Ayarları'nda, adının altındaki iCloud › saklama alanı bölümünden kaldırabilirsin.</li>
-<li>Kullanım ve çökme raporlarını uygulamanın ayarlarından kapatabilirsin.</li>
+<li>Fotoğraf gönderimini, kullanım ve çökme raporlarını uygulamanın ayarlarından kapatabilirsin.</li>
 <li>Kamera iznini iPhone Ayarları'ndan kapatıp plakları elle ekleyebilirsin.</li>
 </ul>
 <p>Yaşadığın yere göre verilerini görme, düzeltme, silme veya alma, kullanımına itiraz etme ve veri koruma kurumuna şikâyet etme hakkın olabilir. Adını veya e-postanı tutmadığımız için hangi verinin sana ait olduğunu çoğu zaman bilemeyiz, ama elimizden geldiğince yardımcı oluruz.</p>
@@ -90,6 +91,6 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;v
 <p>Bu politika değişirse bu sayfayı ve tarihini güncelleriz.</p>
 
 <h2>İletişim</h2>
-<p>Soru ve taleplerin için <a href="https://github.com/ardnolgndmr/recordworth-legal/issues">https://github.com/ardnolgndmr/recordworth-legal/issues</a> adresinde bir kayıt (issue) aç. Bu kayıtlar herkese açıktır, bu yüzden kişisel bilgi yazma.</p>
+<p>Soru, talep ve uygulamayla ilgili yardım için: <a href="mailto:recordworthapp@gmail.com">recordworthapp@gmail.com</a>. Adresini ve mesajını yalnızca sana cevap vermek için kullanırız.</p>
 </body>
 </html>
